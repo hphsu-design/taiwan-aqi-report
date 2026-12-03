@@ -10,10 +10,25 @@ GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
 # 2. 擷取環境部全台即時 AQI 數據
 def fetch_aqi_data():
-    url = f"https://data.moenv.gov.tw/api/v2/aqx_p_432?api_key={MOENV_API_KEY}&limit=1000&format=JSON"
-    resp = requests.get(url, timeout=30)
+    api_key = MOENV_API_KEY.strip()
+    url = "https://data.moenv.gov.tw/api/v2/aqx_p_432"
+    params = {
+        "api_key": api_key,
+        "limit": 1000,
+        "format": "json"
+    }
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    }
+    
+    resp = requests.get(url, params=params, headers=headers, timeout=30)
     resp.raise_for_status()
-    records = resp.json().get("records", [])
+    
+    # 若回傳不是 JSON，直接印出環境部實際回傳的文字方便除錯
+    try:
+        records = resp.json().get("records", [])
+    except Exception:
+        raise RuntimeError(f"環境部 API 回傳異常 (狀態碼 {resp.status_code})，實際內容：{resp.text[:300]}")
     
     stations = []
     for r in records:
