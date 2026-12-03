@@ -68,7 +68,7 @@ def generate_ai_analysis(stations):
     {chr(10).join(summary_data)}
     """
     
-    model_name = "gemini-2.5-flash"
+    model_name = "gemini-3.1-flash-lite"
     response = client.models.generate_content(model=model_name, contents=prompt)
     return response.text.strip(), model_name
 
