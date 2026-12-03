@@ -24,7 +24,6 @@ def fetch_aqi_data():
     resp = requests.get(url, params=params, headers=headers, timeout=30)
     resp.raise_for_status()
     
-    # 若回傳不是 JSON，直接印出環境部實際回傳的文字方便除錯
     try:
         records = resp.json().get("records", [])
     except Exception:
