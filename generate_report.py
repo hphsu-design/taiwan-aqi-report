@@ -25,7 +25,8 @@ def fetch_aqi_data():
     resp.raise_for_status()
     
     try:
-        records = resp.json().get("records", [])
+        raw_data = resp.json()
+        records = raw_data if isinstance(raw_data, list) else raw_data.get("records", [])
     except Exception:
         raise RuntimeError(f"環境部 API 回傳異常 (狀態碼 {resp.status_code})，實際內容：{resp.text[:300]}")
     
